@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from .core.security import create_token, hash_password, verify_password
+from .core.security import create_token, hash_password, session_generation, verify_password
 from .dependencies import current_user, require_roles
 from .core.database import get_db
 from .models import Announcement, AuditLog, Equipment, EquipmentUsageRequest, Facility, FacilityResource, MaintenanceHistory, MaintenanceRequest, Project, Request, ResourceAsset, ResourceHistory, Role, Schedule, Status, User
@@ -114,10 +114,11 @@ def accept_pending_facility_owner(db:Session,assistant:User,facility_id:int,acto
     audit(db,actor,f'facility_ownership_accepted:{facility_id}','user',assistant.id)
 @api.post('/auth/login',response_model=Token)
 def login(payload:Login,db:Session=Depends(get_db)):
+    generation=session_generation(db)
     user=db.scalar(select(User).where(User.email==payload.email))
     if not user or not verify_password(payload.password,user.password_hash): raise HTTPException(401,'Incorrect email or password')
     if not user.is_active: raise HTTPException(401,'Your account is disabled. Please contact the system administrator.')
-    return Token(access_token=create_token(str(user.id),[r.name for r in user.roles]),must_change_password=user.must_change_password)
+    return Token(access_token=create_token(str(user.id),[r.name for r in user.roles],generation),must_change_password=user.must_change_password)
 @api.get('/auth/me')
 def me(user:User=Depends(current_user),db:Session=Depends(get_db)):
     assigned=user_facility_ids(user);pending=set(user.pending_facility_ids or []);facility=facility_payload(db,user.assigned_facility_id) if user.assigned_facility_id else None

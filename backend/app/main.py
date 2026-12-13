@@ -8,12 +8,14 @@ from .core.config import settings
 from .core.database import Base, engine
 from . import models
 from .router import api
+from .database_reset import reset
 from .store import store
 from .workspace_live import live
 from .seed import seed
 app=FastAPI(title='LWMS API',version='1.0.0',description='Laboratory and Workshop Management System')
 app.add_middleware(CORSMiddleware,allow_origins=settings().origins,allow_credentials=True,allow_methods=['*'],allow_headers=['*'])
 app.include_router(api)
+app.include_router(reset)
 app.include_router(store)
 app.include_router(live)
 @app.get('/health',tags=['health'])

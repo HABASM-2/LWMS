@@ -8,14 +8,14 @@ from sqlalchemy.orm import Session
 
 from .config import settings
 from .database import SessionLocal
-from .security import decode_token
+from .security import decode_token, session_generation
 from ..models import User
 
 
-def authorized_live_snapshot(user_id: int, snapshot: Callable[[Session, User], dict]):
+def authorized_live_snapshot(user_id: int, generation: str | None, snapshot: Callable[[Session, User], dict]):
     with SessionLocal() as db:
         user = db.get(User, user_id)
-        if not user or not user.is_active or user.must_change_password:
+        if not user or not user.is_active or user.must_change_password or generation != session_generation(db):
             raise HTTPException(403, 'Live updates require an active session')
         return snapshot(db, user)
 
@@ -36,7 +36,7 @@ async def serve_live_updates(websocket: WebSocket, snapshot: Callable[[Session, 
         last = None
         last_sent = 0.0
         while time() < expires_at:
-            update = await run_in_threadpool(authorized_live_snapshot, user_id, snapshot)
+            update = await run_in_threadpool(authorized_live_snapshot, user_id, payload.get('generation'), snapshot)
             now = asyncio.get_running_loop().time()
             if update != last or now - last_sent >= 25:
                 await websocket.send_json(update)

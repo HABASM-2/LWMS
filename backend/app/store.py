@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from .core.database import get_db
 from .core.live import serve_live_updates
+from .core.uploads import UPLOAD_ROOT, lock_upload_writes
 from .dependencies import current_user, require_roles
 from .models import (AuditLog, DeanAuthorizationMarks, Store, StoreAllocation, StoreEvent,
                      StoreItem, StoreLot, StoreMovement, StorePersonalSignature, StoreRequest, StoreRequestLine,
@@ -24,7 +25,7 @@ store = APIRouter(prefix='/api/v1/store', tags=['materials store'])
 STOCK_REVIEW_ROLES = {'store_controller', 'super_admin'}
 STORE_ROLES = STOCK_REVIEW_ROLES | {'dean'}
 REQUEST_ROLES = STORE_ROLES | {'store_manager', 'chair'}
-UPLOADS = Path(__file__).resolve().parents[1] / 'uploads' / 'store'
+UPLOADS = UPLOAD_ROOT / 'store'
 MARK_IMAGE_LIMIT = 512 * 1024
 MARK_BASE64_LIMIT = 4 * ((MARK_IMAGE_LIMIT + 2) // 3)
 PersonalSigner = Literal['chair', 'store_manager']
@@ -910,6 +911,7 @@ def issue(request_id: int, payload: IssueIn, db: Session = Depends(get_db), user
         if request.kind != 'consumable' or request.signed_document:
             raise HTTPException(409, 'This request cannot accept another signed form')
         document = decode_signed_document(payload.signed_document)
+        lock_upload_writes(db)
     lines = db.scalars(select(StoreRequestLine).where(StoreRequestLine.request_id == request.id)).all()
     allocations = []
     for line in lines:
@@ -1005,6 +1007,7 @@ def write_signed_document(request: StoreRequest, suffix: str, content: bytes) ->
 
 @store.post('/requests/{request_id}/signed-document')
 def signed_document(request_id: int, payload: DocumentIn, db: Session = Depends(get_db), user: User = Depends(require_roles('store_manager'))):
+    lock_upload_writes(db)
     request = db.get(StoreRequest, request_id)
     if not request or request.store_id not in managed_stores(db, user): raise HTTPException(404, 'Request not found')
     if request.kind != 'consumable' or request.status != 'ready' or request.signed_document:

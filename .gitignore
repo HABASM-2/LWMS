@@ -17,6 +17,7 @@ dist/
 
 # Generated and user-uploaded files
 /backend/uploads/
+/backend/uploads.reset-*/
 *.tsbuildinfo
 
 # SQLite / local databases

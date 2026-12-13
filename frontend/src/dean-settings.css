@@ -1,0 +1,28 @@
+.dean-reset {
+  max-width: 52rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.dean-reset h2 { margin-top: 0; }
+.dean-reset-steps, .dean-reset-impact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .6rem;
+  padding: 0;
+  margin: 1rem 0;
+}
+.dean-reset-steps { list-style: none; }
+.dean-reset-steps li, .dean-reset-impact div {
+  border: 1px solid #d8dee9;
+  border-radius: .55rem;
+  padding: .65rem .8rem;
+}
+.dean-reset-steps [aria-current="step"] { border-color: #624ec2; background: #f1edff; color: #3c2b87; font-weight: 700; }
+.dean-reset-impact dd { margin: .25rem 0 0; font-weight: 750; font-size: 1.25rem; }
+.dean-reset-warning { padding: .75rem; border-radius: .45rem; background: #fcece7; color: #782821; }
+.dean-reset form { display: grid; gap: .75rem; }
+.dean-reset form > label { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.dean-reset form input:not([type="checkbox"]) {
+  width: 100%; min-width: 0; border: 1px solid #c7cedc; border-radius: .4rem; padding: .5rem;
+}
+.dean-reset form .dean-reset-check { flex-wrap: nowrap; align-items: flex-start; gap: .65rem; }
+.dean-reset-check input { flex: 0 0 auto; margin: .4rem 0 0; }
