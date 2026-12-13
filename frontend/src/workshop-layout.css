@@ -1,0 +1,155 @@
+@media screen {
+  .workshop-workspace {
+    container: workshop / inline-size;
+    --workshop-body: clamp(1rem, .97rem + .15vw, 1.1rem);
+    --workshop-detail: clamp(.875rem, .83rem + .18vw, .97rem);
+    --workshop-title: clamp(1.25rem, 1.12rem + .55vw, 1.7rem);
+    --workshop-subtitle: clamp(1.05rem, .99rem + .22vw, 1.25rem);
+    --workshop-number: clamp(1.45rem, 1.28rem + .65vw, 2rem);
+    --workshop-gap: clamp(.65rem, .45rem + .45vw, 1.15rem);
+    font-size: var(--workshop-body);
+    line-height: 1.48;
+    overflow-wrap: anywhere;
+  }
+
+  .refined-shell:has(.workshop-workspace) .content {
+    max-width: 100rem;
+    padding: clamp(.8rem, 2vw, 1.8rem);
+  }
+
+  .refined-shell .workshop-workspace :is(.module-heading h2, .overview h2) {
+    margin: .25rem 0 .5rem;
+    font-size: var(--workshop-title);
+    line-height: 1.23;
+    letter-spacing: -.025em;
+  }
+
+  .refined-shell .workshop-workspace h3 {
+    font-size: var(--workshop-subtitle);
+    line-height: 1.3;
+  }
+
+  .refined-shell .workshop-workspace :is(
+    p, label, input, textarea, select, button, dd,
+    .table-row, .equipment-row, .usage-row, .maintenance-row,
+    .assistant-request, .report-row, .request-row, .task-card
+  ) {
+    font-size: var(--workshop-body);
+  }
+
+  .refined-shell .workshop-workspace :is(
+    small, dt, .eyebrow, .table-label, .equipment-head, .maintenance-head,
+    .report-head, .equipment-report-head, .request-head, .form-hint, .pagination,
+    .request-status, .handover-status, .active-tag, .pending-tag, .priority,
+    .project-kind-tag, .schedule-state, .serial-preview span, .serial-preview em,
+    .overview-panel article > span, .report-metrics span, .equipment-focus-cards span,
+    .device-status-grid span, .maintenance-stats span, .assigned-resource-grid p span
+  ) {
+    font-size: var(--workshop-detail);
+    line-height: 1.35;
+  }
+
+  .refined-shell .workshop-workspace :is(
+    .table-row b, .usage-row b, .equipment-row b, .maintenance-row b,
+    .assistant-request b, .task-card b, .entry-title b, .assigned-resource-grid article div > b
+  ) {
+    font-size: var(--workshop-body);
+  }
+
+  .refined-shell .workshop-workspace :is(
+    .metric strong, .report-metrics strong, .equipment-focus-cards strong,
+    .device-status-grid strong, .maintenance-stats strong, .owner-schedule-banner > strong
+  ) {
+    font-size: var(--workshop-number);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+
+  .workshop-workspace :is(.module-heading, .panel, .project-card, .equipment-resource-card, .overview-panel),
+  .workshop-workspace :is(.module-grid, .overview-action-grid, .equipment-resource-grid, .report-grid) > *,
+  .workshop-workspace :is(.table-row, .usage-row, .equipment-row, .maintenance-row, .report-row, .task-card) > * {
+    min-width: 0;
+  }
+
+  .workshop-workspace :is(.report-metrics, .equipment-focus-cards, .device-status-grid, .maintenance-stats, .metrics, .assigned-resource-grid) {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr));
+    gap: var(--workshop-gap);
+  }
+
+  .workshop-workspace :is(.project-grid, .equipment-resource-grid, .overview-action-grid, .report-grid) {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,24rem),1fr));
+    gap: var(--workshop-gap);
+  }
+
+  .workshop-workspace .module-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--workshop-gap);
+    margin-top: 1rem;
+  }
+
+  .workshop-workspace :is(.panel-title, .facility-tools, .project-card header, .project-card footer, .form-actions, .resource-actions, .maintenance-actions, .pagination) {
+    flex-wrap: wrap;
+    gap: .5rem;
+    min-width: 0;
+  }
+
+  .workshop-workspace :is(.assistant-tabs, .smart-tabs) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    min-width: 0;
+  }
+
+  .workshop-workspace :is(.assistant-tabs, .smart-tabs) button {
+    min-height: 44px;
+    line-height: 1.3;
+    padding: .5rem .75rem;
+    white-space: normal;
+  }
+
+  .workshop-workspace :is(.form-panel, .assistant-form, .project-form, .schedule-form) :is(input:not([type='checkbox'],[type='radio']),select,textarea) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.35;
+  }
+
+  .workshop-workspace .resource-tracking-choice {
+    display: flex;
+    gap: .65rem;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .workshop-workspace .resource-tracking-choice input {
+    flex: 0 0 auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #5847ab;
+  }
+
+  .workshop-workspace .asset-identifiers { min-width: 0; }
+
+  @container workshop (min-width: 58rem) {
+    .workshop-workspace .module-grid {
+      grid-template-columns: minmax(21rem,.9fr) minmax(0,1.25fr);
+    }
+  }
+
+  @container workshop (max-width: 37rem) {
+    .workshop-workspace :is(.table-row, .usage-row, .equipment-row, .maintenance-row, .request-row) {
+      grid-template-columns: minmax(0,1fr);
+      align-items: start;
+    }
+
+    .workshop-workspace :is(.equipment-head, .maintenance-head, .request-head) { display: none; }
+    .workshop-workspace :is(.resource-actions, .maintenance-actions) { justify-content: start; }
+    .workshop-workspace :is(.form-pair, .project-pair, .project-kind, .facility-tools) {
+      grid-template-columns: minmax(0,1fr);
+    }
+    .workshop-workspace :is(.equipment-resource-card, .maintenance-group, .equipment-facility-group) > summary {
+      grid-template-columns: minmax(0,1fr) minmax(0,auto) !important;
+    }
+  }
+}

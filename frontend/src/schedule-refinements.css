@@ -1,0 +1,70 @@
+.schedule-print-document { display: none; }
+
+@page facility-schedule {
+  size: A4 landscape;
+  margin: 12mm;
+}
+
+@media print {
+  body:has(.schedule-print-document) {
+    background: #fff !important;
+    color: #111;
+  }
+
+  body:has(.schedule-print-document) :is(.shell-sidebar,.shell-header,.sidebar-scrim,.store-live-status,.modal-backdrop),
+  .schedule-module > :not(.schedule-print-document) {
+    display: none !important;
+  }
+
+  body:has(.schedule-print-document) :is(.app-shell, .app-shell > main, .content, .content-zoom-frame, .schedule-module) {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    container-type: normal !important;
+    zoom: 1 !important;
+  }
+
+  .schedule-print-document {
+    display: block;
+    page: facility-schedule;
+    color: #111;
+    font: 11pt/1.35 Arial,sans-serif;
+  }
+
+  .schedule-print-document header {
+    margin: 0 0 5mm;
+    padding: 0 0 3mm;
+    border-bottom: 1px solid #333;
+    break-after: avoid;
+  }
+
+  .schedule-print-document header p { margin: 0; }
+  .schedule-print-document h1 { margin: 1mm 0; font-size: 18pt; }
+  .schedule-print-document table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .schedule-print-document thead { display: table-header-group; }
+  .schedule-print-document tr { break-inside: avoid; }
+
+  .schedule-print-document :is(th,td) {
+    border: 1px solid #777;
+    padding: 2mm;
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .schedule-print-document th { background: #eee; print-color-adjust: exact; }
+  .schedule-print-document td span { display: block; margin-top: .5mm; }
+  .schedule-print-document td:last-child { white-space: pre-wrap; }
+
+  .schedule-print-facility { width: 17%; }
+  .schedule-print-booking { width: 28%; }
+  .schedule-print-dates { width: 15%; }
+  .schedule-print-time { width: 17%; }
+  .schedule-print-notes { width: 23%; }
+}

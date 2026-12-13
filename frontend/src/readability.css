@@ -1,0 +1,78 @@
+.app-shell{font-size:14px}.eyebrow,.page-title span{font-size:11px}.subcopy,.module-heading>p,.module-heading>div>p:not(.eyebrow),.intro-panel p{font-size:14px}.primary,.secondary,.nav-item,.shell-sidebar .nav-item,.smart-tabs button,.assistant-tabs button{font-size:13px}.form-panel label,.login-form label,.modal label,.assistant-form label,.project-form form>label,.project-pair label,.schedule-form form>label,.schedule-period label{font-size:12px}.form-panel input,.form-panel select,.form-panel textarea,.login-form input,.modal input,.modal select,.modal textarea,.assistant-form input,.assistant-form select,.assistant-form textarea,.project-form input,.project-form select,.project-form textarea,.schedule-form input,.schedule-form select,.schedule-form textarea{font-size:13px}.table-label,.equipment-head,.maintenance-head,.request-head{font-size:10px}.table-row,.equipment-row,.usage-row,.request-row,.assistant-request,.maintenance-row{font-size:12px}.table-row b,.equipment-row b,.usage-row b,.assistant-request b,.maintenance-row b,.task-card b,.project-card h3{font-size:13px}.table-row small,.equipment-row small,.usage-row small,.assistant-request small,.assistant-request p,.maintenance-row small,.task-card small,.project-card>p,.project-card dd,.project-card dt,.overview-panel small,.overview-empty,.overview-loading,.overview-notes p{font-size:11px}.request-status,.pending-tag,.active-tag,.handover-status,.priority,.project-kind-tag,.schedule-state{font-size:11px}.pagination,.form-hint,.form-message,.confirm-copy,.section-copy,.asset-identifiers>p,.time-gap-hint,.weekday-picker>p,.conflict-legend span{font-size:11px}.serial-preview span,.serial-preview em,.assigned-resource-grid p span{font-size:10px}.panel-title p,.calendar-toolbar p,.schedule-entry p,.schedule-entry small,.schedule-entry time b,.schedule-entry time span,.schedule-entry time em{font-size:11px}.login-support,.login-error{font-size:12px}.workspace-switcher b,.account-row b,.header-profile b{font-size:12px}.workspace-switcher small,.account-row small,.header-profile small,.shell-brand small{font-size:10px}
+
+.app-shell {
+  --workspace-text: clamp(1rem, .94rem + .22vw, 1.15rem);
+  --workspace-detail: clamp(.875rem, .83rem + .18vw, 1rem);
+  font-size: var(--workspace-text);
+  line-height: 1.5;
+}
+
+.refined-shell main,
+.content-zoom-frame,
+.schedule-layout > *,
+.store-stock-row > * {
+  min-width: 0;
+}
+
+.refined-shell .page-title h1 {
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.refined-shell .nav-item,
+.content :is(input, select, textarea, .primary, .secondary, .store-tabs button),
+.public-store :is(input, select, textarea, button) {
+  font-size: var(--workspace-text, 1rem);
+}
+
+.content :is(input:not([type="checkbox"], [type="radio"]), select, button.primary, button.secondary,
+  .store-tabs button, .store-actions button, .schedule-state-tabs button) {
+  min-height: 44px;
+}
+
+.content :is(label, .table-row, .equipment-row, .maintenance-row, .schedule-entry p, .store-stock-row),
+.content :is(.module-heading p, .form-message, .calendar-toolbar p) {
+  font-size: var(--workspace-text);
+}
+
+.content :is(small, .pagination, .form-hint, .schedule-entry time span, .schedule-entry time em) {
+  font-size: var(--workspace-detail);
+  overflow-wrap: anywhere;
+}
+
+.content .store-entry-mode {
+  display: grid;
+  gap: .35rem;
+  max-width: 26rem;
+  margin-bottom: 1rem;
+}
+
+.content .store-actions input {
+  max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .content .schedule-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .refined-shell .content {
+    padding-inline: .75rem;
+  }
+
+  .content :is(.store-fields, .schedule-period) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content :is(.store-tabs, .store-actions, .schedule-state-tabs) {
+    flex-wrap: wrap;
+  }
+
+  .content .store-stock-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
