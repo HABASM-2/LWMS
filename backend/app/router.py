@@ -126,6 +126,7 @@ def me(user:User=Depends(current_user),db:Session=Depends(get_db)):
 @api.post('/auth/change-password',status_code=204)
 def change_password(payload:PasswordChange,user:User=Depends(current_user),db:Session=Depends(get_db)):
     if not verify_password(payload.current_password,user.password_hash): raise HTTPException(400,'Current password is incorrect')
+    if payload.new_password==payload.current_password: raise HTTPException(422,'Choose a password different from your current password')
     user.password_hash=hash_password(payload.new_password);user.must_change_password=False;db.commit()
 @api.get('/roles')
 def roles(db:Session=Depends(get_db),user:User=Depends(require_roles('dean','coordinator','super_admin'))):

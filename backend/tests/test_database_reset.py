@@ -13,11 +13,31 @@ from app.core.security import create_token, hash_password, session_generation
 from app.database_reset import ResetConfirmation, ResetPassword, execute_reset, reset_preview, verify_reset
 from app.dependencies import current_user
 from app.models import DeanAuthorizationMarks, Facility, Role, Store, User
-from app.router import login
-from app.schemas import Login
+from app.router import change_password, login
+from app.schemas import Login, PasswordChange
 
 
 class DatabaseResetTests(unittest.TestCase):
+    def test_signed_in_user_can_change_their_own_password(self):
+        engine = create_engine('sqlite://')
+        Base.metadata.create_all(engine)
+        try:
+            with Session(engine) as db:
+                user = User(email='staff@example.com', full_name='Test Staff', password_hash=hash_password('original-password'),
+                            must_change_password=True, roles=[Role(name='lecturer')])
+                db.add(user)
+                db.commit()
+                for current, new in [('incorrect', 'replacement-password'), ('original-password', 'original-password')]:
+                    with self.assertRaises(HTTPException):
+                        change_password(PasswordChange(current_password=current, new_password=new), user, db)
+                change_password(PasswordChange(current_password='original-password', new_password='replacement-password'), user, db)
+                self.assertFalse(user.must_change_password)
+                with self.assertRaises(HTTPException):
+                    login(Login(email=user.email, password='original-password'), db)
+                self.assertTrue(login(Login(email=user.email, password='replacement-password'), db).access_token)
+        finally:
+            engine.dispose()
+
     def test_reset_keeps_only_current_dean_and_invalidates_old_sessions(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
